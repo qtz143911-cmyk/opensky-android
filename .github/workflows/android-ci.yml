@@ -19,8 +19,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Ensure Android SDK 35 is available
+        run: |
+          SDK_BIN="${ANDROID_HOME}/cmdline-tools/latest/bin"
+          if [ ! -d "${SDK_BIN}" ]; then
+            SDK_BIN="$(dirname "$(find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager | head -n 1)")"
+          fi
+          yes | "${SDK_BIN}/sdkmanager" --licenses > /dev/null || true
+          "${SDK_BIN}/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
