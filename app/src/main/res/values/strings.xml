@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Opensky</string>
+    <string name="accessibility_service_label">Opensky Screen Control</string>
+    <string name="accessibility_service_description">Lets Opensky read buttons on screen, show numbered overlays, take screenshots, tap, scroll, and type when you ask. Stop always works.</string>
+    <string name="notification_channel_name">Opensky Bar</string>
+    <string name="notification_title">Opensky is ready</string>
+    <string name="notification_text">Tap to open Opensky or use the floating bar.</string>
+</resources>
